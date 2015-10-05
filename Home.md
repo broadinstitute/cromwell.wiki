@@ -17,3 +17,10 @@
 * On the newly merged `master` branch, run `sbt assembly` to generate the JAR file for this release, it should be named `cromwell-<version>.jar`.
 * Go to the [Cromwell Releases page](https://github.com/broadinstitute/cromwell/releases) and do **Draft a new release**.
 * Fill in all the required data, write some release notes, and attach the JAR binary.
+
+## Undo a release
+
+Sometimes a release is completed but something small is forgotten.  To undo a release and redo it, which **only works for the latest release**, follow this process:
+
+* on `master` branch: `git reset --hard <prior version tag>` then `git push origin master --force`
+* Modify `develop` branch with changes, then redo the *Prepping and Releasing* steps.
