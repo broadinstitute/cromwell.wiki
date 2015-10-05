@@ -11,6 +11,7 @@
 * `git push origin master`
 * `git push --tags`
 * This should kick off the [cromwell-prod-build](https://dsde-jenkins.broadinstitute.org/view/Cromwell/job/cromwell-prod-build/) Jenkins job.  Ensure that it completes successfully.
+* On `develop`, update `build.sbt` with the next version number
 
 ## Build JAR && Updating Release Notes
 
