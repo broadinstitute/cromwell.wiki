@@ -1,5 +1,7 @@
 # Sprint Release Process
 
+## Prepping and Releasing
+
 * Make sure all branches for the release are merged into the `develop` branch
 * Run tests locally on develop to ensure tests still pass
 * Check [cromwell-dev-build](https://dsde-jenkins.broadinstitute.org/view/Cromwell/job/cromwell-dev-build/) on Jenkins to make sure it passes too
@@ -9,3 +11,9 @@
 * `git push origin master`
 * `git push --tags`
 * This should kick off the [cromwell-prod-build](https://dsde-jenkins.broadinstitute.org/view/Cromwell/job/cromwell-prod-build/) Jenkins job.  Ensure that it completes successfully.
+
+## Build JAR && Updating Release Notes
+
+* On the newly merged `master` branch, run `sbt assembly` to generate the JAR file for this release, it should be named `cromwell-<version>.jar`.
+* Go to the [Cromwell Releases page](https://github.com/broadinstitute/cromwell/releases) and do **Draft a new release**.
+* Fill in all the required data, write some release notes, and attach the JAR binary.
