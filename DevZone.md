@@ -46,19 +46,9 @@ $ mdtoc --check-links README.md
 
 ## Generating a markdown document of the swagger YAML
 
-Use a program named [swagger2markup](http://swagger2markup.github.io/swagger2markup/1.3.1/#_command_line_interface) which can render a Swagger YAML into various formats, including Markdown.
+A library named [swagger2markup](http://swagger2markup.github.io) will render a Swagger YAML into various formats, including Markdown. Then generated Markdown is further customized by a custom SBT task.
 
-To generate Markdown you need to have a config file with the following setting:
-
-```
-swagger2markup.markupLanguage=MARKDOWN
-```
-
-Now run the `swagger2markup` command: 
-
-```
-java -jar swagger2markup-cli-1.3.1.jar convert -i ./engine/src/main/resources/swagger/cromwell.yaml -f docs.md -c yourConfigFile
-```
+To regenerate the Markdown from the Swagger YAML run the `sbt generateRestApiDocs` command.
 
 ## Generating and Hosting ScalaDoc
 
